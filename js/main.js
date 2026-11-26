@@ -1,11 +1,11 @@
 /*
- * Shared behaviour: nav state, mobile menu, pre-order bag, product cards,
- * product gallery, reveal-on-scroll, light parallax and the waitlist form.
+ * Shared behaviour: header, menus, bag, product cards, opening film,
+ * product gallery, reveal-on-scroll and the waitlist form.
  */
 (function () {
   const cfg = window.AMARU_CONFIG || {};
   const locale = document.documentElement.lang || cfg.defaultLocale || "en";
-  const base = document.documentElement.dataset.base || ""; // "../" on nested pages
+  const base = document.documentElement.dataset.base || "";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const tr = (field) => (field && (field[locale] || field.en)) || "";
   const money = new Intl.NumberFormat(locale, {
@@ -13,177 +13,247 @@
     currency: cfg.currency || "EUR",
     maximumFractionDigits: 0,
   });
+  const products = window.AMARU_PRODUCTS || [];
+  const byId = (id) => products.find((p) => p.id === id);
 
   document.documentElement.classList.remove("no-js");
 
-  /* ---- Navigation: transparent over hero, solid black on scroll ---- */
-  const nav = document.getElementById("site-nav");
-  const hero = document.querySelector(".hero");
-  if (hero) document.body.classList.add("has-hero");
-
-  function updateNav() {
-    if (!nav) return;
-    nav.classList.toggle("is-solid", window.scrollY > 24);
+  /* ---- Header: transparent over the film, solid once you scroll ---- */
+  const header = document.getElementById("site-nav");
+  if (document.querySelector(".film")) document.body.classList.add("has-film");
+  function updateHeader() {
+    if (header) header.classList.toggle("is-solid", window.scrollY > 40);
   }
-  updateNav();
-  window.addEventListener("scroll", updateNav, { passive: true });
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
 
-  /* ---- Mobile menu ---- */
-  const toggle = document.querySelector(".menu-toggle");
-  const menu = document.getElementById("mobile-menu");
-  function setMenu(open) {
-    nav.classList.toggle("is-open", open);
-    menu.classList.toggle("is-open", open);
-    menu.setAttribute("aria-hidden", String(!open));
-    toggle.setAttribute("aria-expanded", String(open));
-    document.body.classList.toggle("menu-open", open);
-  }
-  if (toggle && menu) {
-    toggle.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
-    menu.addEventListener("click", (e) => e.target.closest("a") && setMenu(false));
-    document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
-  }
+  /* ---- About us dropdown (hover on desktop, click/tap anywhere) ---- */
+  document.querySelectorAll(".has-sub").forEach((item) => {
+    const btn = item.querySelector("button");
+    const sub = item.querySelector(".submenu");
+    let closeTimer;
+    let openedAt = 0;
+    const set = (open) => {
+      if (open && btn.getAttribute("aria-expanded") !== "true") openedAt = Date.now();
+      btn.setAttribute("aria-expanded", String(open));
+      sub.classList.toggle("is-open", open);
+    };
+    btn.addEventListener("click", () => {
+      const isOpen = btn.getAttribute("aria-expanded") === "true";
+      // A click right after hover-open (or a tap, which also fires mouseenter) keeps it open.
+      if (isOpen && Date.now() - openedAt < 500) return;
+      set(!isOpen);
+    });
+    item.addEventListener("mouseenter", () => {
+      clearTimeout(closeTimer);
+      set(true);
+    });
+    item.addEventListener("mouseleave", () => (closeTimer = setTimeout(() => set(false), 150)));
+    item.addEventListener("focusout", (e) => !item.contains(e.relatedTarget) && set(false));
+    document.addEventListener("keydown", (e) => e.key === "Escape" && set(false));
+  });
 
-  /* ---- Pre-order bag (localStorage until Stripe checkout is connected) ---- */
-  const CART_KEY = "amaru-cart";
-  function readCart() {
+  /* ---- Bag (localStorage until Stripe checkout is connected) ---- */
+  const BAG_KEY = "amaru-cart";
+  const readBag = () => {
     try {
-      return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+      return JSON.parse(localStorage.getItem(BAG_KEY) || "[]");
     } catch (_) {
       return [];
     }
-  }
-  function updateCartCount() {
-    const count = readCart().reduce((n, item) => n + (item.qty || 0), 0);
-    document.querySelectorAll("[data-cart-count]").forEach((el) => {
+  };
+  const writeBag = (bag) => {
+    localStorage.setItem(BAG_KEY, JSON.stringify(bag));
+    updateBagCount();
+  };
+  function updateBagCount() {
+    const count = readBag().reduce((n, item) => n + (item.qty || 0), 0);
+    document.querySelectorAll("[data-bag-count]").forEach((el) => {
       el.textContent = count;
       el.hidden = count === 0;
     });
   }
-  function addToCart(id) {
-    const cart = readCart();
-    const line = cart.find((item) => item.id === id);
+  function addToBag(id) {
+    const bag = readBag();
+    const line = bag.find((item) => item.id === id);
     if (line) line.qty += 1;
-    else cart.push({ id, qty: 1 });
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
-    updateCartCount();
+    else bag.push({ id, qty: 1 });
+    writeBag(bag);
   }
-  updateCartCount();
-  window.addEventListener("storage", updateCartCount);
+  updateBagCount();
+  window.addEventListener("storage", updateBagCount);
 
-  document.querySelectorAll("[data-add-to-cart]").forEach((btn) => {
-    const status = document.querySelector("[data-cart-status]");
+  document.querySelectorAll("[data-add-to-bag]").forEach((btn) => {
+    const status = document.querySelector("[data-bag-status]");
     btn.addEventListener("click", () => {
-      addToCart(btn.dataset.addToCart);
+      addToBag(btn.dataset.addToBag);
       if (status) {
         status.hidden = false;
-        status.textContent = "";
-        // Re-set the text so screen readers announce it on every click.
-        requestAnimationFrame(() => (status.textContent = status.dataset.message));
+        status.innerHTML = "";
+        requestAnimationFrame(
+          () => (status.innerHTML = `Added to your bag. <a href="${base}bag.html">View bag</a>`)
+        );
       }
     });
   });
 
-  /* ---- Product cards: collection grid and "You may also like" ---- */
-  const products = window.AMARU_PRODUCTS || [];
-  // Jewelry is always shown on black: the product photo where there is one.
+  /* ---- Product cards (Ruby Jack): black tile, name centred underneath ---- */
   function card(p) {
     const name = tr(p.name);
     const culture = p.culture ? tr(p.culture) : "";
-    const tag = p.url ? "a" : "div";
-    const href = p.url ? ` href="${base}${p.url}"` : "";
+    const alt = p.images[1];
     return `
-      <${tag} class="piece reveal"${href}>
-        <div class="piece__tile">
-          <img class="piece__img" src="${base}${p.hero || p.image}" alt="${name}${culture ? ", " + culture : ""}" loading="lazy">
+      <article class="card reveal">
+        <div class="card__media">
+          <a class="card__cover" href="${base}${p.url}" tabindex="-1" aria-hidden="true">
+            <img src="${base}${p.images[0].src}" alt="" loading="lazy" width="${p.images[0].w}" height="${p.images[0].h}">
+            ${alt ? `<img class="card__alt" src="${base}${alt.src}" alt="" loading="lazy" width="${alt.w}" height="${alt.h}">` : ""}
+          </a>
+          <span class="card__badge">Pre-order</span>
         </div>
-        <div class="piece__meta">
-          <h3 class="piece__name">${name}</h3>
-          <p class="piece__row">
-            <span>${money.format(p.price)} <span class="ph">[PLACEHOLDER]</span></span>
-            <span class="tag">Pre-order</span>
-          </p>
-        </div>
-      </${tag}>`;
+        <a class="card__text" href="${base}${p.url}">
+          <h3 class="card__name">${name}</h3>
+          ${culture ? `<p class="card__culture">${culture}</p>` : ""}
+          <p class="card__price">${money.format(p.price)}</p>
+        </a>
+      </article>`;
   }
-
-  const grid = document.querySelector("[data-collection]");
-  if (grid) grid.innerHTML = products.map(card).join("");
-
-  const related = document.querySelector("[data-related]");
-  if (related) {
-    const current = related.dataset.related;
-    related.innerHTML = products
-      .filter((p) => p.id !== current)
+  document.querySelectorAll("[data-products]").forEach((el) => {
+    const skip = el.dataset.products;
+    const culture = el.dataset.culture; // e.g. "Zenú" on the Cultures page
+    el.innerHTML = products
+      .filter((p) => p.id !== skip)
+      .filter((p) => !culture || (p.culture && tr(p.culture).startsWith(culture)))
       .map(card)
       .join("");
+  });
+
+  /* ---- Bag page ---- */
+  const bagList = document.querySelector("[data-bag]");
+  if (bagList) {
+    const render = () => {
+      const bag = readBag().filter((l) => byId(l.id));
+      const empty = document.querySelector("[data-bag-empty]");
+      const totalEl = document.querySelector("[data-bag-total]");
+      empty.hidden = bag.length > 0;
+      totalEl.closest("div").hidden = bag.length === 0;
+      bagList.innerHTML = bag
+        .map((l) => {
+          const p = byId(l.id);
+          return `<div class="bag-line">
+              <img src="${base}${p.images[0].src}" alt="">
+              <div><p>${tr(p.name)}</p>${p.culture ? `<p class="card__culture">${tr(p.culture)}</p>` : ""}
+                <p class="card__price">Qty ${l.qty} · ${money.format(p.price * l.qty)}</p></div>
+              <button type="button" data-remove="${p.id}">Remove</button>
+            </div>`;
+        })
+        .join("");
+      totalEl.textContent = money.format(bag.reduce((s, l) => s + byId(l.id).price * l.qty, 0));
+      bagList.querySelectorAll("[data-remove]").forEach((b) =>
+        b.addEventListener("click", () => {
+          writeBag(readBag().filter((l) => l.id !== b.dataset.remove));
+          render();
+        })
+      );
+    };
+    render();
   }
 
-  /* ---- Product gallery: swipe on phones, dots follow the visible image ---- */
+  /* ---- Opening film: slow, low-light clips played in turn ---- */
+  const film = document.querySelector("[data-film]");
+  if (film && cfg.film && cfg.film.length) {
+    const video = film.querySelector("video");
+    const credit = film.querySelector(".film__credit");
+    const pauseBtn = film.querySelector(".film__toggle");
+    const small = window.matchMedia("(max-width: 720px)").matches;
+    const clips = small ? cfg.film.slice(0, 1) : cfg.film;
+    let i = 0;
+    const load = (n) => {
+      i = n % clips.length;
+      video.src = clips[i].src;
+      if (credit) credit.textContent = clips[i].credit;
+    };
+    video.muted = true;
+    video.loop = clips.length === 1;
+    video.addEventListener("playing", () => {
+      video.playbackRate = 0.7; // slower than life: calmer
+      video.classList.add("is-playing");
+    });
+    const next = () => {
+      load(i + 1);
+      video.play().catch(() => {});
+    };
+    video.addEventListener("timeupdate", () => {
+      // fade out just before the end (or the clip's cut point), then move to the next clip
+      const end = clips[i].end || video.duration;
+      if (!end) return;
+      if (clips.length > 1 && end - video.currentTime < 1.4) video.classList.remove("is-playing");
+      if (clips[i].end && video.currentTime >= end) {
+        if (clips.length > 1) next();
+        else video.currentTime = 0;
+      }
+    });
+    video.addEventListener("ended", next);
+    load(0);
+    if (!reduceMotion) video.play().catch(() => {});
+    else pauseBtn.classList.add("is-paused");
+
+    pauseBtn.addEventListener("click", () => {
+      if (video.paused) {
+        video.play().catch(() => {});
+        pauseBtn.classList.remove("is-paused");
+        pauseBtn.setAttribute("aria-label", "Pause the film");
+      } else {
+        video.pause();
+        pauseBtn.classList.add("is-paused");
+        pauseBtn.setAttribute("aria-label", "Play the film");
+      }
+    });
+  }
+
+  /* ---- Product gallery: swipe/scroll down through images, or click a thumbnail ---- */
   document.querySelectorAll("[data-gallery]").forEach((gallery) => {
-    const track = gallery.querySelector(".gallery__track");
-    const dots = Array.from(gallery.querySelectorAll(".gallery__dots button"));
-    if (!track || !dots.length) return;
-    const slides = Array.from(track.children);
-    dots.forEach((dot, i) =>
-      dot.addEventListener("click", () =>
-        track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: reduceMotion ? "auto" : "smooth" })
-      )
-    );
-    track.addEventListener(
+    const viewer = gallery.querySelector(".viewer");
+    const slides = Array.from(viewer.querySelectorAll(".viewer__slide"));
+    const thumbs = Array.from(gallery.querySelectorAll(".thumbs button"));
+    const hint = gallery.querySelector(".viewer__hint");
+    const go = (n) =>
+      viewer.scrollTo({ top: slides[n].offsetTop, behavior: reduceMotion ? "auto" : "smooth" });
+
+    thumbs.forEach((b, n) => b.addEventListener("click", () => go(n)));
+    viewer.addEventListener(
       "scroll",
       () => {
-        const i = Math.round(track.scrollLeft / track.clientWidth);
-        dots.forEach((d, j) => d.setAttribute("aria-current", String(i === j)));
+        const n = Math.round(viewer.scrollTop / viewer.clientHeight);
+        thumbs.forEach((b, j) => b.setAttribute("aria-current", String(n === j)));
+        if (hint && viewer.scrollTop > 10) hint.style.opacity = 0;
       },
       { passive: true }
     );
+    viewer.addEventListener("keydown", (e) => {
+      const n = Math.round(viewer.scrollTop / viewer.clientHeight);
+      if (e.key === "ArrowDown" && n < slides.length - 1) (e.preventDefault(), go(n + 1));
+      if (e.key === "ArrowUp" && n > 0) (e.preventDefault(), go(n - 1));
+    });
+    if (hint && slides.length < 2) hint.hidden = true;
   });
 
   /* ---- Reveal on scroll ---- */
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduceMotion) {
     const io = new IntersectionObserver(
-      (entries) => {
+      (entries) =>
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
             io.unobserve(entry.target);
           }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+        }),
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
     );
     reveals.forEach((el) => io.observe(el));
   } else {
     reveals.forEach((el) => el.classList.add("is-visible"));
-  }
-
-  /* ---- Light parallax: objects drift a few pixels relative to the page ---- */
-  const drifters = Array.from(document.querySelectorAll("[data-parallax]"));
-  if (drifters.length && !reduceMotion) {
-    let ticking = false;
-    function drift() {
-      const vh = window.innerHeight;
-      drifters.forEach((el) => {
-        const speed = parseFloat(el.dataset.parallax) || 0.06;
-        const rect = el.getBoundingClientRect();
-        const offset = rect.top + rect.height / 2 - vh / 2;
-        el.style.transform = `translate3d(0, ${(-offset * speed).toFixed(1)}px, 0)`;
-      });
-      ticking = false;
-    }
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(drift);
-        }
-      },
-      { passive: true }
-    );
-    drift();
   }
 
   /* ---- Waitlist form → Supabase ---- */
@@ -253,7 +323,7 @@
       },
       body: JSON.stringify(row),
     });
-    // 409 = email already on the list: treat as success, no need to tell anyone twice.
+    // 409 = email already on the list: treat as success.
     if (!res.ok && res.status !== 409) {
       throw new Error(`Supabase insert failed: ${res.status} ${await res.text()}`);
     }
