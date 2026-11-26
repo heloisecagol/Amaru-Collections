@@ -24,12 +24,17 @@ window.AMARU_PRODUCTS = [
         "w": 1024,
         "h": 1536
       }
-    ]
+    ],
+    "hover": {
+      "src": "assets/products/calima-nariguera/worn.webp",
+      "w": 1024,
+      "h": 1536
+    }
   },
   {
     "id": "earring-01",
     "name": {
-      "en": "Fret Plaque Earrings"
+      "en": "Chest Plate Earrings"
     },
     "culture": {
       "en": "Tairona culture"
@@ -41,13 +46,9 @@ window.AMARU_PRODUCTS = [
         "src": "assets/products/earring-01/hero.jpg",
         "w": 1080,
         "h": 1350
-      },
-      {
-        "src": "assets/products/earring-01/detail.jpg",
-        "w": 1080,
-        "h": 1350
       }
-    ]
+    ],
+    "hover": null
   },
   {
     "id": "earring-02",
@@ -64,13 +65,9 @@ window.AMARU_PRODUCTS = [
         "src": "assets/products/earring-02/hero.jpg",
         "w": 1080,
         "h": 1350
-      },
-      {
-        "src": "assets/products/earring-02/detail.jpg",
-        "w": 1080,
-        "h": 1350
       }
-    ]
+    ],
+    "hover": null
   },
   {
     "id": "earring-03",
@@ -87,13 +84,9 @@ window.AMARU_PRODUCTS = [
         "src": "assets/products/earring-03/hero.jpg",
         "w": 1080,
         "h": 1350
-      },
-      {
-        "src": "assets/products/earring-03/detail.jpg",
-        "w": 1080,
-        "h": 1350
       }
-    ]
+    ],
+    "hover": null
   },
   {
     "id": "earring-04",
@@ -110,13 +103,9 @@ window.AMARU_PRODUCTS = [
         "src": "assets/products/earring-04/hero.jpg",
         "w": 1080,
         "h": 1350
-      },
-      {
-        "src": "assets/products/earring-04/detail.jpg",
-        "w": 1080,
-        "h": 1350
       }
-    ]
+    ],
+    "hover": null
   },
   {
     "id": "earring-05",
@@ -133,13 +122,9 @@ window.AMARU_PRODUCTS = [
         "src": "assets/products/earring-05/hero.jpg",
         "w": 1080,
         "h": 1350
-      },
-      {
-        "src": "assets/products/earring-05/detail.jpg",
-        "w": 1080,
-        "h": 1350
       }
-    ]
+    ],
+    "hover": null
   },
   {
     "id": "earring-06",
@@ -156,12 +141,8 @@ window.AMARU_PRODUCTS = [
         "src": "assets/products/earring-06/hero.jpg",
         "w": 1080,
         "h": 1350
-      },
-      {
-        "src": "assets/products/earring-06/detail.jpg",
-        "w": 1080,
-        "h": 1350
       }
-    ]
+    ],
+    "hover": null
   }
 ];
