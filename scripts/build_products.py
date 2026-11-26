@@ -48,13 +48,12 @@ PRODUCTS = [
     },
     {
         "id": "earring-01",
-        "name": "Fret Plaque Earrings",
+        "name": "Chest Plate Earrings",
         "culture": "Tairona",
         "price": 69,
         "images": [
             ("assets/products/earring-01/hero.jpg", 1080, 1350,
              "A gold earring: a carved bar at the top and a square plaque with a geometric fret pattern hanging from two rings"),
-            ("assets/products/earring-01/detail.jpg", 1080, 1350, "Close-up of the fret-patterned plaque"),
         ],
         "desc": "A carved bar and a square plaque worked with a stepped fret pattern, hanging from two rings. "
                 "A faithful replica of " + ph("the original piece") + " in the Museo del Oro, Bogotá.",
@@ -67,7 +66,6 @@ PRODUCTS = [
         "images": [
             ("assets/products/earring-02/hero.jpg", 1080, 1350,
              "A gold drop earring: a round stud with a twisted rope border and an open triangular pendant with ribbed ends"),
-            ("assets/products/earring-02/detail.jpg", 1080, 1350, "Close-up of the open triangular pendant"),
         ],
         "desc": "A round stud with a twisted rope border and an open, triangular pendant with ribbed ends. "
                 "A faithful replica of " + ph("the original piece") + " in the Museo del Oro, Bogotá.",
@@ -80,7 +78,6 @@ PRODUCTS = [
         "images": [
             ("assets/products/earring-03/hero.jpg", 1080, 1350,
              "A tapered gold bar earring with a spiral motif at the top and two beaded bands at the base"),
-            ("assets/products/earring-03/detail.jpg", 1080, 1350, "Close-up of the spiral motif and beaded bands"),
         ],
         "desc": "A tapered gold bar with a spiral motif at the top and two beaded bands at the base. "
                 "A faithful replica of " + ph("the original piece") + " in the Museo del Oro, Bogotá.",
@@ -93,7 +90,6 @@ PRODUCTS = [
         "images": [
             ("assets/products/earring-04/hero.jpg", 1080, 1350,
              "A round gold earring: a spiral stud and an open disc of coiled spirals around a ribbed ring"),
-            ("assets/products/earring-04/detail.jpg", 1080, 1350, "Close-up of the coiled filigree spirals"),
         ],
         "desc": "A spiral stud and an open disc of coiled filigree spirals around a ribbed ring. "
                 "A faithful replica of " + ph("the original piece") + " in the Museo del Oro, Bogotá.",
@@ -106,7 +102,6 @@ PRODUCTS = [
         "images": [
             ("assets/products/earring-05/hero.jpg", 1080, 1350,
              "A gold earring: a stud with a beaded border and a smooth crescent with a beaded rim"),
-            ("assets/products/earring-05/detail.jpg", 1080, 1350, "Close-up of the crescent and its beaded rim"),
         ],
         "desc": "A stud with a beaded border and a smooth, full crescent edged with granulation. "
                 "A faithful replica of " + ph("the original piece") + " in the Museo del Oro, Bogotá.",
@@ -119,7 +114,6 @@ PRODUCTS = [
         "images": [
             ("assets/products/earring-06/hero.jpg", 1080, 1350,
              "A gold half-moon earring: a spiral stud and a fan of concentric lines with a beaded band"),
-            ("assets/products/earring-06/detail.jpg", 1080, 1350, "Close-up of the concentric filigree lines"),
         ],
         "desc": "A spiral stud and a half-moon fan of concentric filigree lines crossed by a beaded band. "
                 "A faithful replica of " + ph("the original piece") + " in the Museo del Oro, Bogotá.",
@@ -140,6 +134,8 @@ def write_products_js():
             "price": p["price"],
             "url": f"shop/{p['id']}.html",
             "images": [{"src": s, "w": w, "h": h} for s, w, h, _ in p["images"]],
+            # shown on hover in product cards: only a real photo of the earring being worn
+            "hover": next(({"src": s, "w": w, "h": h} for s, w, h, _ in p["images"] if "worn" in s), None),
         })
     body = json.dumps(items, ensure_ascii=False, indent=2)
     (SITE / "js" / "products.js").write_text(
@@ -154,6 +150,15 @@ def write_products_js():
 # ---------------------------------------------------------------------------
 FONTS = ("https://fonts.googleapis.com/css2?family=Cardo:ital@0;1&family=Figtree:wght@400;500&family=Newsreader:ital,"
          "opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap")
+
+
+# [PLACEHOLDER] temporary artisan photos (Pexels, free licence) by culture, until we have our own
+ARTISAN_PHOTOS = {"Tairona": "37345906", "Zenú": "31094159", "Quimbaya": "7167017", "Calima": "38239304"}
+
+
+def artisan_photo(culture):
+    pid = ARTISAN_PHOTOS.get(culture, "37345906")
+    return f"https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w=800"
 
 
 def page(p):
@@ -177,6 +182,27 @@ def page(p):
         for i, (s, w, h, _) in enumerate(p["images"])
     )
     culture_line = f'<p class="product__culture">{e(culture)} culture</p>' if culture else ""
+
+    if len(p["images"]) > 1:
+        gallery = f"""      <div class="gallery" data-gallery>
+        <div class="viewer-wrap">
+          <div class="viewer" tabindex="0" aria-label="Product images, scroll down for more">
+{slides}
+          </div>
+          <span class="viewer__hint" aria-hidden="true">Swipe down</span>
+        </div>
+        <ul class="thumbs" aria-label="Choose an image">
+{thumbs}
+        </ul>
+      </div>"""
+    else:  # one photo: no thumbnails, no swipe hint
+        gallery = f"""      <div class="gallery gallery--single">
+        <div class="viewer-wrap">
+          <div class="viewer" aria-label="Product image">
+{slides}
+          </div>
+        </div>
+      </div>"""
 
     return f"""<!doctype html>
 <html lang="en" class="no-js" data-base="../">
@@ -223,17 +249,7 @@ def page(p):
   <main id="main">
     <article class="product">
       <!-- Images: scroll or swipe down through them, or click a thumbnail -->
-      <div class="gallery" data-gallery>
-        <div class="viewer-wrap">
-          <div class="viewer" tabindex="0" aria-label="Product images, scroll down for more">
-{slides}
-          </div>
-          <span class="viewer__hint" aria-hidden="true">Swipe down</span>
-        </div>
-        <ul class="thumbs" aria-label="Choose an image">
-{thumbs}
-        </ul>
-      </div>
+{gallery}
 
       <div class="product__info">
         <nav class="crumbs" aria-label="Breadcrumb">
@@ -276,7 +292,8 @@ def page(p):
 
     <section class="product-more" aria-labelledby="made-by-title">
       <figure class="product-more__photo">
-        <div class="story__slot">Photo of the artisan<br>{ph()}</div>
+        <!-- [PLACEHOLDER] temporary stock photo (Pexels) until we have our own artisan photos -->
+        <img src="{artisan_photo(culture)}" alt="An artisan's hands at work on a piece of jewellery" loading="lazy">
       </figure>
       <div class="product-more__text">
         <p class="eyebrow">Made by</p>

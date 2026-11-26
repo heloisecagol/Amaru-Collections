@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="../css/styles.css">
 
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "Product", "name": "Crescent Earrings, Zenú culture", "image": ["https://your-domain.example/assets/products/earring-05/hero.jpg", "https://your-domain.example/assets/products/earring-05/detail.jpg"], "brand": {"@type": "Brand", "name": "Amaru Collections"}, "offers": {"@type": "Offer", "url": "https://your-domain.example/shop/earring-05.html", "price": "89", "priceCurrency": "EUR", "availability": "https://schema.org/PreOrder"}}
+  {"@context": "https://schema.org", "@type": "Product", "name": "Crescent Earrings, Zenú culture", "image": ["https://your-domain.example/assets/products/earring-05/hero.jpg"], "brand": {"@type": "Brand", "name": "Amaru Collections"}, "offers": {"@type": "Offer", "url": "https://your-domain.example/shop/earring-05.html", "price": "89", "priceCurrency": "EUR", "availability": "https://schema.org/PreOrder"}}
   </script>
 </head>
 <body data-page="shop">
@@ -37,18 +37,12 @@
   <main id="main">
     <article class="product">
       <!-- Images: scroll or swipe down through them, or click a thumbnail -->
-      <div class="gallery" data-gallery>
+      <div class="gallery gallery--single">
         <div class="viewer-wrap">
-          <div class="viewer" tabindex="0" aria-label="Product images, scroll down for more">
+          <div class="viewer" aria-label="Product image">
           <figure class="viewer__slide" id="earring-05-img-1"><img src="../assets/products/earring-05/hero.jpg" alt="A gold earring: a stud with a beaded border and a smooth crescent with a beaded rim" width="1080" height="1350" fetchpriority="high"></figure>
-          <figure class="viewer__slide" id="earring-05-img-2"><img src="../assets/products/earring-05/detail.jpg" alt="Close-up of the crescent and its beaded rim" width="1080" height="1350" loading="lazy"></figure>
           </div>
-          <span class="viewer__hint" aria-hidden="true">Swipe down</span>
         </div>
-        <ul class="thumbs" aria-label="Choose an image">
-          <li><button type="button" aria-current="true" aria-label="Show image 1"><img src="../assets/products/earring-05/hero.jpg" alt="" width="1080" height="1350" loading="lazy"></button></li>
-          <li><button type="button" aria-current="false" aria-label="Show image 2"><img src="../assets/products/earring-05/detail.jpg" alt="" width="1080" height="1350" loading="lazy"></button></li>
-        </ul>
       </div>
 
       <div class="product__info">
@@ -92,7 +86,8 @@
 
     <section class="product-more" aria-labelledby="made-by-title">
       <figure class="product-more__photo">
-        <div class="story__slot">Photo of the artisan<br><span class="ph">[PLACEHOLDER]</span></div>
+        <!-- [PLACEHOLDER] temporary stock photo (Pexels) until we have our own artisan photos -->
+        <img src="https://images.pexels.com/photos/31094159/pexels-photo-31094159.jpeg?auto=compress&cs=tinysrgb&w=800" alt="An artisan's hands at work on a piece of jewellery" loading="lazy">
       </figure>
       <div class="product-more__text">
         <p class="eyebrow">Made by</p>

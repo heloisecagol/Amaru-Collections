@@ -26,34 +26,102 @@
   <main id="main">
 
     <header class="page-head">
-      <p class="eyebrow">About us</p>
+      <p class="eyebrow">Our story</p>
       <h1 class="section-title">Our ethos</h1>
       <p>What we hold ourselves to, piece after piece.</p>
     </header>
 
+    <!-- Artisans at work. [PLACEHOLDER] temporary stock film (Pexels) until we film our own workshops -->
+    <section class="ethos-film" aria-label="Artisans at work">
+      <video class="ethos-film__video reveal" autoplay muted loop playsinline preload="metadata" aria-hidden="true"
+             src="https://videos.pexels.com/video-files/39361700/16755174_1440_2560_24fps.mp4"></video>
+    </section>
+
     <section class="section ethos-intro" aria-label="Our ethos">
       <div class="intro reveal">
-        <p>Our brand is dedicated to celebrating artisanal craftsmanship from around the world by bringing it to Europe. We carefully select local producers who breathe new life into history, recreating archaeological findings as modern jewelry. Each piece is not only a work of art but also a bridge between past and present.</p>
+        <p>Our brand is dedicated to celebrating artisanal craftsmanship from around the world by bringing it to Europe. We carefully select local producers who breathe new life into history, recreating archaeological findings as modern jewelry. Each piece is not only a work of art but also a bridge between past and present, and a way to foster understanding between peoples and contribute to a more peaceful and connected world.</p>
         <p class="ethos-intro__line">Amaru Collections recreates pre-Columbian ancestral goldwork, handcrafted by local artisans using centuries-old techniques.</p>
-        <p>Through this catalog, we invite you to discover creations that honor cultural heritage while supporting the dignity of the artisans behind them. By sharing these treasures, we hope to foster understanding between peoples and contribute to a more peaceful and connected world.</p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="values">
-        <div class="reveal"><h3>Authenticity</h3><p>Every design is a faithful replica of a specific piece of goldwork held in the Museo del Oro, Bogotá. We study its form, proportions and surface detail, recreate it as closely as the craft allows, and credit the culture it comes from.</p></div>
-        <div class="reveal"><h3>Fair partnership</h3><p>Our pieces are made by Colombian artisans, paid fairly and named for their work. <span class="ph">[PLACEHOLDER: how you work with the workshops]</span></p></div>
-        <div class="reveal"><h3>Giving back</h3><p>10% of our gross profit goes back to the artisan communities: as higher wages for the artisans, and as donations to NGOs improving living conditions in remote areas. The artisans, and their own work, will have their place on this site.</p></div>
-        <div class="reveal"><h3>Open about materials</h3><p>Every pair is sterling silver plated with 2.5 microns of 24-karat gold. We list exactly what each piece is made of, and how to care for it.</p></div>
-      </div>
+    <!-- Our four values, laid out like hermes.com "Contemporary artisans" -->
+    <section class="values-section" aria-labelledby="values-title">
+      <h2 class="section-title reveal" id="values-title">Our values</h2>
+      <article class="value">
+        <header class="value__head reveal">
+          <span class="value__num" aria-hidden="true">I</span>
+          <h3 class="value__title">Authenticity</h3>
+        </header>
+        <p class="value__text reveal">Every design is a faithful replica of a specific piece of goldwork held in the Museo del Oro, Bogotá. We study its form, proportions and surface detail, recreate it as closely as the craft allows, and credit the culture it comes from.</p>
+        <!-- Slideshow: goldwork in the Museo del Oro, Bogotá (Wikimedia Commons; licences require the photo credits shown) -->
+        <div class="value__media slider" data-slider aria-label="Pieces in the Museo del Oro, Bogotá">
+          <div class="slider__track" tabindex="0">
+            <figure class="slider__item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Muisca_Raft_Gold_Museum_BOG_03_2018_8511.jpg/1280px-Muisca_Raft_Gold_Museum_BOG_03_2018_8511.jpg" alt="The Muisca raft, Museo del Oro, Bogotá" loading="lazy"><figcaption>Muisca raft · Photo: Mariordo, CC BY-SA 4.0</figcaption></figure>
+            <figure class="slider__item"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b3/Muisca_Nariguera_-_Nose_Piece_-_Museo_del_Oro_-_Bogot%C3%A1.jpg" alt="A Muisca gold nose ornament, Museo del Oro, Bogotá" loading="lazy"><figcaption>Muisca nariguera · Photo: Tisquesusa, CC BY 4.0</figcaption></figure>
+            <figure class="slider__item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Museo_del_Oro_-_Tolima_pectoral.jpg/1280px-Museo_del_Oro_-_Tolima_pectoral.jpg" alt="A Tolima pectoral in tumbaga, Museo del Oro, Bogotá" loading="lazy"><figcaption>Tolima pectoral · Photo: Bruno Sanchez-Andrade Nuño, CC BY 2.0</figcaption></figure>
+            <figure class="slider__item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/BOG_04_2012_Museo_de_Oro_Helmet_Mid-Cauca_-_Quimbay_1260.jpg/1280px-BOG_04_2012_Museo_de_Oro_Helmet_Mid-Cauca_-_Quimbay_1260.jpg" alt="A Quimbaya gold helmet, Museo del Oro, Bogotá" loading="lazy"><figcaption>Quimbaya helmet · Photo: Mariordo, CC BY-SA 3.0</figcaption></figure>
+            <figure class="slider__item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Museo_del_Oro_Bogot%C3%A1_Zen%C3%BA.jpg/1280px-Museo_del_Oro_Bogot%C3%A1_Zen%C3%BA.jpg" alt="A Zenú gold staff head, Museo del Oro, Bogotá" loading="lazy"><figcaption>Zenú staff head · Photo: Bruno Sanchez-Andrade Nuño, CC BY 2.0</figcaption></figure>
+          </div>
+          <button class="slider__btn slider__btn--prev" type="button" aria-label="Previous images">‹</button>
+          <button class="slider__btn slider__btn--next" type="button" aria-label="Next images">›</button>
+        </div>
+      </article>
+      <article class="value">
+        <header class="value__head reveal">
+          <span class="value__num" aria-hidden="true">II</span>
+          <h3 class="value__title">Fair partnership</h3>
+        </header>
+        <p class="value__text reveal">Our pieces are made by Colombian artisans, paid fairly and named for their work. <span class="ph">[PLACEHOLDER: how you work with the workshops]</span></p>
+        <!-- Two large images. [PLACEHOLDER] temporary stock photos (Pexels) until we have our artisans' portraits -->
+        <div class="value__media value__pair">
+          <figure><img src="https://images.pexels.com/photos/37345906/pexels-photo-37345906.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="An artisan's hands at work on a piece of jewellery" loading="lazy"></figure>
+          <figure><img src="https://images.pexels.com/photos/31094159/pexels-photo-31094159.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="An artisan's hands at work on a piece of jewellery" loading="lazy"></figure>
+        </div>
+      </article>
+      <article class="value">
+        <header class="value__head reveal">
+          <span class="value__num" aria-hidden="true">III</span>
+          <h3 class="value__title">Giving back</h3>
+        </header>
+        <p class="value__text reveal">10% of our gross profit goes back to the artisan communities: as higher wages for the artisans, and as donations to NGOs improving living conditions in remote areas. The artisans, and their own work, will have their place on this site.</p>
+        <!-- Slideshow. [PLACEHOLDER] temporary stock photos (Pexels) until we have photos of the communities and workshops -->
+        <div class="value__media slider" data-slider aria-label="Artisans at work">
+          <div class="slider__track" tabindex="0">
+            <figure class="slider__item"><img src="https://images.pexels.com/photos/7167017/pexels-photo-7167017.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="An artisan's hands at work on a piece of jewellery" loading="lazy"></figure>
+            <figure class="slider__item"><img src="https://images.pexels.com/photos/38239304/pexels-photo-38239304.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="An artisan's hands at work on a piece of jewellery" loading="lazy"></figure>
+            <figure class="slider__item"><img src="https://images.pexels.com/photos/6263066/pexels-photo-6263066.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="An artisan's hands at work on a piece of jewellery" loading="lazy"></figure>
+            <figure class="slider__item"><img src="https://images.pexels.com/photos/6262841/pexels-photo-6262841.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="An artisan's hands at work on a piece of jewellery" loading="lazy"></figure>
+          </div>
+          <button class="slider__btn slider__btn--prev" type="button" aria-label="Previous images">‹</button>
+          <button class="slider__btn slider__btn--next" type="button" aria-label="Next images">›</button>
+        </div>
+      </article>
+      <article class="value">
+        <header class="value__head reveal">
+          <span class="value__num" aria-hidden="true">IV</span>
+          <h3 class="value__title">Made to last</h3>
+        </header>
+        <p class="value__text reveal">Every pair is sterling silver plated with 2.5 microns of 24-karat gold, chosen over brass so the gold keeps its colour and wears well over time. We list exactly what each piece is made of, and how to care for it.</p>
+        <!-- Two large images: our earrings -->
+        <div class="value__media value__pair">
+          <figure><img src="assets/products/earring-06/hero.jpg" alt="Half-Moon Earrings, Zenú culture" loading="lazy"></figure>
+          <figure><img src="assets/products/calima-nariguera/hero.webp" alt="Nariguera Earrings, Calima culture" loading="lazy"></figure>
+        </div>
+      </article>
     </section>
 
-    <section class="section section--panel">
+    <section class="section section--panel" id="craft" aria-labelledby="craft-title">
       <div class="intro reveal">
         <p class="eyebrow">Keeping techniques alive</p>
-        <h2 class="display">Filigree, lost-wax casting, ancient alloys</h2>
+        <h2 class="display" id="craft-title">Filigree, lost-wax casting, ancient alloys</h2>
         <p>These techniques have been passed from hand to hand for generations. Each pair we sell is a reason for them to keep being practised. <span class="ph">[PLACEHOLDER: a line on the workshops and the techniques you work with]</span></p>
-        <a class="link" href="our-story.html">Read our story</a>
+      </div>
+      <div class="workshop-grid">
+        <figure class="reveal"><div class="story__slot">Workshop photo 1<br><span class="ph">[PLACEHOLDER]</span></div></figure>
+        <figure class="reveal"><div class="story__slot">Workshop photo 2<br><span class="ph">[PLACEHOLDER]</span></div></figure>
+        <figure class="reveal"><div class="story__slot">Workshop photo 3<br><span class="ph">[PLACEHOLDER]</span></div></figure>
+        <figure class="reveal"><div class="story__slot">Workshop photo 4<br><span class="ph">[PLACEHOLDER]</span></div></figure>
+        <figure class="reveal"><div class="story__slot">Workshop photo 5<br><span class="ph">[PLACEHOLDER]</span></div></figure>
       </div>
     </section>
   </main>

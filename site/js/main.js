@@ -27,9 +27,9 @@
   updateHeader();
   window.addEventListener("scroll", updateHeader, { passive: true });
 
-  /* ---- About us dropdown (hover on desktop, click/tap anywhere) ---- */
+  /* ---- Our Story dropdown (hover on desktop; tap the arrow on phones) ---- */
   document.querySelectorAll(".has-sub").forEach((item) => {
-    const btn = item.querySelector("button");
+    const btn = item.querySelector(".sub-toggle");
     const sub = item.querySelector(".submenu");
     let closeTimer;
     let openedAt = 0;
@@ -101,7 +101,7 @@
   function card(p) {
     const name = tr(p.name);
     const culture = p.culture ? tr(p.culture) : "";
-    const alt = p.images[1];
+    const alt = p.hover; // worn photo, if there is one
     return `
       <article class="card reveal">
         <div class="card__media">
@@ -159,39 +159,39 @@
     render();
   }
 
-  /* ---- Opening film: slow, low-light clips played in turn ---- */
+  /* ---- Opening film: landscapes that follow one another, like an Apple TV screensaver ---- */
   const film = document.querySelector("[data-film]");
   if (film && cfg.film && cfg.film.length) {
     const video = film.querySelector("video");
     const credit = film.querySelector(".film__credit");
     const pauseBtn = film.querySelector(".film__toggle");
-    const small = window.matchMedia("(max-width: 720px)").matches;
-    const clips = small ? cfg.film.slice(0, 1) : cfg.film;
+    const clips = cfg.film;
+    const MAX = 12; // seconds of footage per clip
     let i = 0;
+    let switching = false;
+    const endOf = (c) => Math.min(c.end || MAX, video.duration || Infinity);
     const load = (n) => {
-      i = n % clips.length;
+      i = (n + clips.length) % clips.length;
+      switching = false;
       video.src = clips[i].src;
       if (credit) credit.textContent = clips[i].credit;
     };
+    const next = () => {
+      if (switching) return;
+      switching = true;
+      video.classList.remove("is-playing"); // fade out, then change
+      setTimeout(() => {
+        load(i + 1);
+        if (!video.paused || !pauseBtn.classList.contains("is-paused")) video.play().catch(() => {});
+      }, 900);
+    };
     video.muted = true;
-    video.loop = clips.length === 1;
     video.addEventListener("playing", () => {
-      video.playbackRate = 0.7; // slower than life: calmer
+      video.playbackRate = clips[i].rate || 0.7; // slower than life: calmer
       video.classList.add("is-playing");
     });
-    const next = () => {
-      load(i + 1);
-      video.play().catch(() => {});
-    };
     video.addEventListener("timeupdate", () => {
-      // fade out just before the end (or the clip's cut point), then move to the next clip
-      const end = clips[i].end || video.duration;
-      if (!end) return;
-      if (clips.length > 1 && end - video.currentTime < 1.4) video.classList.remove("is-playing");
-      if (clips[i].end && video.currentTime >= end) {
-        if (clips.length > 1) next();
-        else video.currentTime = 0;
-      }
+      if (video.duration && video.currentTime >= endOf(clips[i]) - 0.2) next();
     });
     video.addEventListener("ended", next);
     load(0);
@@ -236,6 +236,23 @@
       if (e.key === "ArrowUp" && n > 0) (e.preventDefault(), go(n - 1));
     });
     if (hint && slides.length < 2) hint.hidden = true;
+  });
+
+  /* ---- Image slideshows (Our Ethos): arrows scroll by one image ---- */
+  document.querySelectorAll("[data-slider]").forEach((slider) => {
+    const track = slider.querySelector(".slider__track");
+    const prev = slider.querySelector(".slider__btn--prev");
+    const next = slider.querySelector(".slider__btn--next");
+    const step = () => (track.firstElementChild ? track.firstElementChild.offsetWidth + 4 : track.clientWidth);
+    const update = () => {
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    };
+    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: reduceMotion ? "auto" : "smooth" }));
+    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: reduceMotion ? "auto" : "smooth" }));
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   });
 
   /* ---- Reveal on scroll ---- */

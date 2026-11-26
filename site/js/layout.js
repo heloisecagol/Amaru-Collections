@@ -16,14 +16,14 @@
       nav: [
         { key: "home", href: "index.html", label: "Home" },
         { key: "shop", href: "shop.html", label: "Pre-order" },
-        { key: "collections", href: "collections.html", label: "Collections" },
         { key: "cultures", href: "cultures.html", label: "Cultures" },
         {
-          key: "about",
-          label: "About us",
+          key: "story",
+          href: "our-story.html",
+          label: "Our Story",
           children: [
-            { key: "story", href: "our-story.html", label: "Our Story" },
             { key: "ethos", href: "our-ethos.html", label: "Our Ethos" },
+            { key: "founders", href: "founders.html", label: "Founders" },
           ],
         },
       ],
@@ -48,9 +48,11 @@
       ${sub ? '<span class="logo__sub">Collections</span>' : ""}
     </a>`;
 
+  // Handbag: rounded body, slightly wider at the base, arched handle
   const bagIcon =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" aria-hidden="true">' +
-    '<path d="M4.75 8.25h14.5l-.9 12.5H5.65z"/><path d="M8.75 11.25V7a3.25 3.25 0 0 1 6.5 0v4.25"/></svg>';
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M6.6 9.25h10.8c.5 0 .9.37.95.86l.95 9.1a1.2 1.2 0 0 1-1.2 1.32H5.9a1.2 1.2 0 0 1-1.2-1.32l.95-9.1c.05-.49.45-.86.95-.86Z"/>' +
+    '<path d="M8.75 9.25V7.5a3.25 3.25 0 0 1 6.5 0v1.75"/></svg>';
   const chev =
     '<svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg>';
 
@@ -64,8 +66,10 @@
       const subs = n.children
         .map((c) => `<li><a href="${base}${c.href}"${current(c.key)}>${c.label}</a></li>`)
         .join("");
+      // The label opens its own page; hovering (or tapping the arrow) shows the sub-pages.
+      const inSection = n.key === page || n.children.some((c) => c.key === page);
       return `<li class="has-sub">
-          <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="sub-${n.key}">${n.label}${chev}</button>
+          <a class="main-nav__link" href="${base}${n.href}"${inSection ? ' aria-current="page"' : ""}>${n.label}</a><button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-${n.key}" aria-label="More from ${n.label}">${chev}</button>
           <ul class="submenu" id="sub-${n.key}">${subs}</ul>
         </li>`;
     })

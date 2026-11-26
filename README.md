@@ -8,21 +8,22 @@ site/
   index.html              Home: opening film, map of the four cultures, waitlist
   shop.html               Pre-order: all products
   shop/<id>.html          Product pages (generated, see below)
-  collections.html        The Pre-Columbian Collection + the next collection
   cultures.html           Tairona, Zenú, Quimbaya, Calima: history, our pieces, our artisans
-  our-story.html          About us ▸ Our Story
-  our-ethos.html          About us ▸ Our Ethos
+  our-story.html          Our Story (menu: Our Ethos, Founders under it)
+  founders.html           The two founders
+  our-ethos.html          Our Ethos
   shipping-returns.html   Delivery, returns, care
   privacy.html, bag.html
   css/styles.css          All styles (palette and fonts at the top)
   js/config.js            Supabase keys, social links, email, opening film clips  ← fill in
   js/layout.js            Shared header (logo + menu) and footer
   js/map.js               Places the culture drawings and names on the map
-  assets/map/             Torn-paper map + gold drawings (made by scripts/build_map.py)
+  assets/map/             Grey stone map + ochre drawings (made by scripts/build_map.py)
   js/main.js              Menus, bag, product cards, film, gallery, waitlist form
   js/products.js          Product list (generated, see below)
 scripts/build_products.py Product names, cultures, prices, descriptions, images  ← edit here
 scripts/build_map.py      Rebuilds the map images (needs: pip install pillow numpy)
+scripts/build_product_images.py  Re-lights and re-sizes the earring photos (set real lengths in DROP_MM)
 supabase/schema.sql       Waitlist table + security rules
 ```
 

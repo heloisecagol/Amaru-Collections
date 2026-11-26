@@ -11,12 +11,14 @@
   /* Surfaces */
   --bg: #faf7f2;        /* warm paper */
   --panel: #f1ebe3;     /* Aman-style sand panel */
+  --sand: #d6c6a8;      /* warm sand behind the map */
   --black: #000000;     /* behind every product */
 
   /* Mood-board palette */
   --carved: #3b2418;    /* dark carved wood — text and map */
   --wood: #9a4a1e;      /* parquet */
   --gold: #a88a3e;      /* gold leaf */
+  --bronze: #a8803f;    /* brownish gold for the button on the film */
   --ochre: #c4921c;     /* ochre wall */
   --lapis: #283a7c;     /* lapis blue */
   --rust: #5b1a12;      /* deep rust red */
@@ -216,6 +218,17 @@ button {
   border-color: var(--bg);
   color: var(--rust);
 }
+/* Solid white on the rust waitlist band */
+.btn--white {
+  background: #fff;
+  border-color: #fff;
+  color: var(--rust);
+}
+.btn--white:hover {
+  background: transparent;
+  border-color: #fff;
+  color: #fff;
+}
 .btn[disabled] {
   opacity: 0.6;
   cursor: progress;
@@ -242,6 +255,13 @@ button {
   background: transparent;
   color: #fff;
   border-bottom-color: rgba(255, 255, 255, 0.22);
+}
+/* Keep the white logo and menu legible over the bright film */
+.has-film .site-header:not(.is-solid) {
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
+}
+.has-film .site-header:not(.is-solid) svg {
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.5));
 }
 .has-film .site-header.is-solid {
   background: var(--bg);
@@ -363,13 +383,29 @@ button {
 .main-nav__link[aria-expanded="true"] {
   border-bottom-color: currentColor;
 }
-.main-nav__link .chev {
+.sub-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 28px;
+  margin-left: 0.1rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.sub-toggle .chev {
   width: 9px;
   height: 9px;
   transition: transform 0.3s var(--ease);
 }
-.main-nav__link[aria-expanded="true"] .chev {
+.sub-toggle[aria-expanded="true"] .chev {
   transform: rotate(180deg);
+}
+.has-sub {
+  white-space: nowrap;
 }
 
 /* About us ▸ Our Story, Our Ethos */
@@ -466,8 +502,8 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Low light, slightly muted, like dusk in the mountains */
-  filter: brightness(0.62) saturate(0.82) contrast(1.06);
+  /* Low light, but keeping the green of the forest */
+  filter: brightness(1) saturate(1.25) contrast(1.04);
   opacity: 0;
   transition: opacity 1.6s var(--ease);
 }
@@ -477,12 +513,13 @@ button {
 .film__veil {
   position: absolute;
   inset: 0;
-  background: rgba(26, 14, 8, 0.28);
+  background: rgba(20, 14, 8, 0.12);
 }
 
 .film__copy {
   position: relative;
   z-index: 2;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.45); /* keeps the words legible on the brighter film */
   padding: 0 var(--gutter) clamp(4.5rem, 12vh, 7.5rem);
   max-width: 46rem;
 }
@@ -497,16 +534,17 @@ button {
 .film__title em {
   font-style: italic;
 }
-/* Solid white on the dark film so it stands out */
+/* Solid bronze-gold on the dark film so it stands out */
 .film__cta {
   min-width: 15rem;
-  background: #fff;
-  border-color: #fff;
-  color: var(--ink);
+  background: var(--bronze);
+  border-color: var(--bronze);
+  color: #fff;
+  text-shadow: none;
 }
 .film__cta:hover {
-  background: transparent;
-  border-color: #fff;
+  background: #8e6a32;
+  border-color: #8e6a32;
   color: #fff;
 }
 
@@ -580,6 +618,34 @@ button {
   max-width: 40rem;
 }
 
+/* Two earrings under "The world of Amaru" */
+.intro-pieces {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  max-width: 56rem;
+  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
+}
+.intro-piece {
+  display: grid;
+  gap: 0.8rem;
+  text-align: center;
+  text-decoration: none;
+}
+.intro-piece img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--black);
+}
+.intro-piece span {
+  font-size: 1rem;
+}
+.intro-piece:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 .section-title {
   font-family: var(--serif);
   font-weight: 400;
@@ -623,8 +689,12 @@ button {
   font-family: var(--serif);
   font-size: 23px;
   font-weight: 400;
-  fill: var(--panel);
+  fill: #fff;
   letter-spacing: 0.02em;
+}
+/* Sand background behind the stone map, as in the inspiration */
+.section--sand {
+  background: var(--sand);
 }
 .map-site a {
   cursor: pointer;
@@ -685,11 +755,18 @@ button {
   text-underline-offset: 0.18em;
 }
 
-@media (min-width: 900px) {
-  .atlas {
-    grid-template-columns: 5fr 7fr;
-    gap: 5rem;
-  }
+/* Heading centred, map directly underneath */
+.atlas {
+  justify-items: center;
+  text-align: center;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+.atlas__copy {
+  justify-items: center;
+}
+.atlas__figure {
+  width: 100%;
+  max-width: 640px;
 }
 
 /* --------------------------------------------------------------------------
@@ -729,9 +806,6 @@ button {
 .card:hover .card__alt,
 .card:focus-within .card__alt {
   opacity: 1;
-}
-.card:hover .card__media img {
-  transform: scale(1.03);
 }
 .card__badge {
   position: absolute;
@@ -1016,6 +1090,9 @@ button {
   pointer-events: none;
 }
 
+.gallery--single {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
 .thumbs {
   display: grid;
   gap: 0.6rem;
@@ -1234,6 +1311,11 @@ button {
   width: 100%;
   max-width: 320px;
 }
+.product-more__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .product-more__text {
   display: grid;
   gap: 0.8rem;
@@ -1344,13 +1426,95 @@ button {
   border-bottom: 1px solid var(--line);
 }
 
+/* Founders page: one photo of both founders, one text underneath */
+.founders {
+  max-width: 64rem;
+  margin-inline: auto;
+}
+.founders__photo {
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  background: var(--black);
+}
+.founders__text {
+  display: grid;
+  gap: 1.1rem;
+  justify-items: center;
+  text-align: center;
+  max-width: 42rem;
+  margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
+}
+.founders__text h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+.founders__text .prose {
+  color: var(--ink-soft);
+}
+
 /* Cultures page */
+.cultures-intro {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) var(--gutter) clamp(4rem, 9vw, 7rem);
+}
+.cultures-intro__map {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 420px;
+}
+.cultures-intro__map .atlas__map {
+  max-height: none;
+}
+.cultures-intro__text {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  text-align: center;
+}
+.cultures-intro__text p {
+  color: var(--ink-soft);
+  max-width: 34rem;
+  font-size: 1.1rem;
+}
+.cultures-intro .culture-nav {
+  margin: 0.5rem 0 0;
+}
+@media (min-width: 640px) {
+  .cultures-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+  .cultures-intro__text {
+    justify-items: start;
+    text-align: left;
+  }
+  .cultures-intro .culture-nav {
+    justify-content: flex-start;
+  }
+}
+@media (min-width: 1000px) {
+  .cultures-intro {
+    grid-template-columns: 420px minmax(0, 1fr);
+  }
+}
+/* Drawing sizes on the Cultures page, so no piece looks oversized */
+.culture__art--tairona img { width: 86%; height: 86%; }
+.culture__art--quimbaya img { width: 62%; height: 62%; }
+.culture__art--calima img { width: 64%; height: 64%; }
+.artisan__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .culture-nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem 2rem;
-  margin-top: 0.75rem;
+  gap: 0.75rem 2.5rem;
+  margin: 1rem 0 clamp(3rem, 7vw, 5rem);
 }
 .culture-nav a {
   font-family: var(--sans);
@@ -1361,33 +1525,63 @@ button {
   padding-bottom: 0.3rem;
 }
 .culture {
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: clamp(4rem, 9vw, 7rem) var(--gutter);
-  border-bottom: 1px solid var(--line);
+  padding: 0 0 clamp(4rem, 8vw, 6rem);
   scroll-margin-top: var(--header-h);
+}
+.culture + .culture {
+  border-top: 1px solid var(--line);
+}
+.culture > :not(.culture__band) {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Full-width brown band: the drawing and the culture's story */
+.culture__band {
+  background: var(--carved);
+  color: var(--panel);
+}
+.culture__band-inner {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 5.5rem) var(--gutter);
 }
 .culture__art {
   margin: 0 auto;
   width: 100%;
-  max-width: 380px;
+  max-width: 300px;
   aspect-ratio: 4 / 5;
-  background: var(--carved);
   display: grid;
   place-items: center;
 }
 .culture__art img {
-  width: 62%;
-  height: 62%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
+.culture__text {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 44rem;
+}
+.culture__text h2 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+.culture__text .eyebrow {
+  color: var(--ochre);
+}
+.culture__text .prose {
+  color: rgba(241, 235, 227, 0.88);
+  font-size: 1.1rem;
+}
 @media (min-width: 640px) {
-  .culture .story__block {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: clamp(2rem, 5vw, 5rem);
-  }
-  .culture .story__block--flip .culture__art {
-    order: 2;
+  .culture__band-inner {
+    grid-template-columns: minmax(160px, 1fr) minmax(0, 2.2fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
   }
 }
 .culture__sub {
@@ -1428,6 +1622,198 @@ button {
   .artisan {
     grid-template-columns: 220px 1fr;
     gap: 2.5rem;
+  }
+}
+
+/* Our Ethos: artisans at work */
+/* Full width, edge to edge */
+.ethos-film {
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
+.ethos-film__video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 82vh;
+  object-fit: cover;
+  background: var(--black);
+}
+
+/* Our values: centred title over a large faint numeral, a short paragraph, then
+   full-width images that alternate between a slideshow and two large pictures */
+.values-section {
+  padding: clamp(4rem, 9vw, 7rem) 0 clamp(2rem, 4vw, 3rem);
+}
+.values-section > .section-title {
+  margin-bottom: clamp(3rem, 7vw, 5rem);
+}
+.value + .value {
+  margin-top: clamp(5rem, 11vw, 9rem);
+}
+.value__head {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(7rem, 16vw, 11rem);
+  padding: 0 var(--gutter);
+  text-align: center;
+}
+.value__num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--logo);
+  font-size: clamp(7rem, 17vw, 12rem);
+  line-height: 1;
+  color: var(--ochre);
+  opacity: 0.18;
+  pointer-events: none;
+}
+.value__title {
+  position: relative;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem); /* same size as "Our values" */
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.value__text {
+  max-width: 40rem;
+  margin: 1.25rem auto clamp(2.5rem, 5vw, 3.5rem);
+  padding: 0 var(--gutter);
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 1.08rem;
+}
+
+/* Two large images, edge to edge */
+.value__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.value__pair figure {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  background: var(--black);
+  overflow: hidden;
+}
+.value__pair img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Slideshow of tall images, edge to edge, with arrows */
+.slider {
+  position: relative;
+}
+.slider__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 78%;
+  gap: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.slider__track::-webkit-scrollbar {
+  display: none;
+}
+.slider__item {
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  background: var(--black);
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+.slider__item {
+  position: relative;
+}
+.slider__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Photo credit (required by the Wikimedia licences) */
+.slider__item figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.5rem 0.75rem;
+  background: rgba(0, 0, 0, 0.55);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
+}
+.slider__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+.slider__btn--prev {
+  left: 0.75rem;
+}
+.slider__btn--next {
+  right: 0.75rem;
+}
+.slider__btn[disabled] {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (min-width: 560px) {
+  .slider__track {
+    grid-auto-columns: calc((100% - 2 * 4px) / 2.4);
+  }
+}
+@media (min-width: 900px) {
+  .slider__track {
+    grid-auto-columns: calc((100% - 3 * 4px) / 3.4);
+  }
+}
+@media (min-width: 1100px) {
+  .slider__track {
+    grid-auto-columns: calc((100% - 3 * 4px) / 4);
+  }
+}
+
+/* Keeping techniques alive: workshop photos */
+.workshop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  max-width: 76rem;
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+}
+.workshop-grid figure {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  background: var(--black);
+}
+.workshop-grid figure:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+@media (min-width: 900px) {
+  .workshop-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .workshop-grid figure:first-child {
+    grid-column: auto;
+    aspect-ratio: 4 / 5;
   }
 }
 
