@@ -5,16 +5,36 @@ Stripe Checkout will be added with the shop pages via a small Supabase Edge Func
 
 ```
 site/
-  index.html            Landing page
-  css/styles.css        All styles (colour tokens at the top)
-  js/config.js          Supabase keys, Instagram, email  ← fill in
-  js/products.js        The seven earrings (names, prices, sources)  ← fill in
-  js/layout.js          Shared navigation + footer (edit once, applies everywhere)
-  js/main.js            Nav, menu, reveal/parallax, collection grid, waitlist form
-  assets/earrings/      earring-01.png … earring-06.png (transparent cut-outs)
-  assets/og/            Share image for Instagram / WhatsApp (1200×630)
-supabase/schema.sql     Waitlist table + security rules
+  index.html              Home: opening film, map of the four cultures, waitlist
+  shop.html               Pre-order: all products
+  shop/<id>.html          Product pages (generated, see below)
+  collections.html        The Pre-Columbian Collection + the next collection
+  cultures.html           Tairona, Zenú, Quimbaya, Calima: history, our pieces, our artisans
+  our-story.html          About us ▸ Our Story
+  our-ethos.html          About us ▸ Our Ethos
+  shipping-returns.html   Delivery, returns, care
+  privacy.html, bag.html
+  css/styles.css          All styles (palette and fonts at the top)
+  js/config.js            Supabase keys, social links, email, opening film clips  ← fill in
+  js/layout.js            Shared header (logo + menu) and footer
+  js/map.js               Places the culture drawings and names on the map
+  assets/map/             Torn-paper map + gold drawings (made by scripts/build_map.py)
+  js/main.js              Menus, bag, product cards, film, gallery, waitlist form
+  js/products.js          Product list (generated, see below)
+scripts/build_products.py Product names, cultures, prices, descriptions, images  ← edit here
+scripts/build_map.py      Rebuilds the map images (needs: pip install pillow numpy)
+supabase/schema.sql       Waitlist table + security rules
 ```
+
+## Products
+
+Every product lives in `scripts/build_products.py`. Edit it, then run:
+
+```bash
+python3 scripts/build_products.py
+```
+
+This rewrites `site/js/products.js` and every page in `site/shop/`.
 
 ## Preview locally
 
@@ -39,6 +59,5 @@ Search the project for `PLACEHOLDER` and `your-domain.example` to find everythin
 
 ## Languages
 
-English only for now. Strings for the nav/footer live in `js/layout.js` and product text in
-`js/products.js`, both keyed by locale. French and Spanish pages will go in `site/fr/` and `site/es/`
+English only for now. Strings for the header and footer live in `js/layout.js`, keyed by locale. French and Spanish pages will go in `site/fr/` and `site/es/`
 with `hreflang` links.
