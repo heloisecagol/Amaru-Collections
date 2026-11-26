@@ -62,3 +62,17 @@ Search the project for `PLACEHOLDER` and `your-domain.example` to find everythin
 
 English only for now. Strings for the header and footer live in `js/layout.js`, keyed by locale. French and Spanish pages will go in `site/fr/` and `site/es/`
 with `hreflang` links.
+
+## Online preview (GitHub Pages)
+
+The preview is served from the `gh-pages` branch, which holds only the `site` folder:
+https://heloisecagol.github.io/Amaru-Collections/
+
+After pushing changes to `main`, update the preview with:
+
+```bash
+git push -f origin "$(git subtree split --prefix=site main)":refs/heads/gh-pages
+```
+
+Every page has `<meta name="robots" content="noindex, nofollow">` so search engines skip the preview.
+Remove that line (and the one in `scripts/build_products.py`) at launch.
